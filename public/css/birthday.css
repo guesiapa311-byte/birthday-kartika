@@ -242,6 +242,12 @@ button {
     box-shadow: 0 10px 25px #d9a8c355;
 }
 
+.btn-primary:disabled {
+    opacity: .75;
+    cursor: default;
+    transform: none;
+}
+
 .full {
     width: 100%;
 }
@@ -400,25 +406,11 @@ button {
     font-size: 11px;
 }
 
-.pink {
-    background: #fff0f5;
-}
-
-.purple {
-    background: #f3effb;
-}
-
-.peach {
-    background: #fff0e9;
-}
-
-.mint {
-    background: #edf7f1;
-}
-
-.yellow {
-    background: #fff8df;
-}
+.pink { background: #fff0f5; }
+.purple { background: #f3effb; }
+.peach { background: #fff0e9; }
+.mint { background: #edf7f1; }
+.yellow { background: #fff8df; }
 
 
 /* =========================================
@@ -679,15 +671,100 @@ button {
    CAKE / MAKE A WISH
 ========================================= */
 
-.candle {
-    font-size: 50px;
+.cake-container {
+    text-align: center;
+    margin: 40px auto;
+    max-width: 550px;
 }
 
+/* BADAN LILIN */
+.candle {
+    position: relative;
+    width: 13px;
+    height: 38px;
+    margin: 0 auto -5px;
+    border-radius: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #f0a6c5,
+        #fff0f5,
+        #e9a0bd
+    );
+
+    box-shadow: 0 2px 5px #c982a540;
+}
+
+/* API LILIN */
+.candle-flame {
+    position: absolute;
+    width: 12px;
+    height: 17px;
+    top: -17px;
+    left: 1px;
+
+    background: #ffb347;
+    border-radius: 50% 50% 50% 50%;
+
+    box-shadow: 0 0 12px #ffc66d;
+
+    animation: flicker .7s infinite alternate;
+}
+
+/* API PADAM */
+.candle.extinguished .candle-flame {
+    opacity: 0;
+    transform: scale(0);
+    animation: none;
+}
+
+/* ASAP */
+.candle.extinguished::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 4px;
+    width: 8px;
+    height: 20px;
+
+    border-left: 2px solid #aaa;
+    border-radius: 50%;
+
+    opacity: 0;
+    animation: smoke 1.5s ease-out forwards;
+}
+
+/* ANIMASI API */
+@keyframes flicker {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.15) rotate(5deg);
+    }
+}
+
+/* ANIMASI ASAP */
+@keyframes smoke {
+    0% {
+        opacity: .8;
+        transform: translateY(0) translateX(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-22px) translateX(8px);
+    }
+}
+
+/* KUE */
 .cake {
     font-size: 130px;
     margin: 15px;
 }
 
+/* HASIL HARAPAN */
 .cake-container h3 {
     color: #b27496;
     margin-top: 25px;

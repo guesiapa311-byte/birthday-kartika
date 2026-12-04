@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff5f9">
+
+    <title>Galeri Kenangan Kartika</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/birthday.css">
+
+    <style>
+        .memory-section {
+            width: 100%;
+            min-height: 100vh;
+            padding: 45px 5% 70px;
+            background: linear-gradient(
+                135deg,
+                #fff5fa,
+                #fdf7fc,
+                #fffafd
+            );
+            box-sizing: border-box;
+        }
+
+        .memory-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .memory-eyebrow {
+            color: #c47c9d;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .memory-heading h1 {
+            color: #bd7d9e;
+            font-family: Georgia, serif;
+            font-size: 43px;
+            margin: 0 0 18px;
+        }
+
+        .memory-heading > p:last-child {
+            color: #99909a;
+            font-size: 15px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            background: #fff;
+            border: 1px solid #f1e8ed;
+            border-radius: 25px;
+            padding: 18px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(190, 120, 155, 0.15);
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #f8eaf1;
+        }
+
+        .memory-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .memory-card:hover .memory-image img {
+            transform: scale(1.06);
+        }
+
+        .memory-info {
+            padding: 17px 5px 12px;
+        }
+
+        .memory-info h3 {
+            color: #514454;
+            font-family: Georgia, serif;
+            font-size: 22px;
+            margin: 8px 0 12px;
+        }
+
+        .memory-info p {
+            color: #99909a;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .memory-footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #c47c9d;
+            font-family: Georgia, serif;
+            font-size: 17px;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 35px auto 0;
+            padding: 13px 28px;
+            background: #c982a5;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .back-button:hover {
+            background: #ad6689;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .memory-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .memory-section {
+                padding: 35px 18px 50px;
+            }
+
+            .memory-heading h1 {
+                font-size: 32px;
+            }
+
+            .memory-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .memory-image {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="memory-section">
+
+    <div class="memory-heading">
+        <p class="memory-eyebrow">OUR BEAUTIFUL STORY</p>
+
+        <h1>Galeri Kenangan ♡</h1>
+
+        <p>Setiap foto memiliki cerita tersendiri.</p>
+    </div>
+
+    <div class="memory-grid">
+
+        <div class="memory-card">
+            <div class="memory-image">
+                <img src="images/memory-1.jpg"
+                     alt="The Birthday Girl" loading="lazy">
+            </div>
+            <div class="memory-info">
+                <h3>The Birthday Girl</h3>
+                <p>Hari spesial seseorang yang istimewa.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <div class="memory-image">
+                <img src="images/memory-2.jpg"
+                     alt="Beautiful Moments" loading="lazy">
+            </div>
+            <div class="memory-info">
+                <h3>Beautiful Moments</h3>
+                <p>Semoga selalu ada cerita indah.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <div class="memory-image">
+                <img src="images/memory-3.jpg"
+                     alt="Sweet Memories" loading="lazy">
+            </div>
+            <div class="memory-info">
+                <h3>Sweet Memories</h3>
+                <p>Kenangan kecil yang berharga.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <div class="memory-image">
+                <img src="images/memory-4.jpg"
+                     alt="Lovely Days" loading="lazy">
+            </div>
+            <div class="memory-info">
+                <h3>Lovely Days</h3>
+                <p>Hari-hari penuh kebahagiaan.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <div class="memory-image">
+                <img src="images/memory-5.jpg"
+                     alt="Precious Moments" loading="lazy">
+            </div>
+            <div class="memory-info">
+                <h3>Precious Moments</h3>
+                <p>Momen yang selalu terkenang.</p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <div class="memory-image">
+                <img src="images/memory-6.jpg"
+                     alt="Forever Memories" loading="lazy">
+            </div>
+            <div class="memory-info">
+                <h3>Forever Memories</h3>
+                <p>Semoga kenangan ini selalu indah.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="memory-footer">
+        <p>♡ Every picture tells a story. ♡</p>
+    </div>
+
+    <a href="index.html" class="back-button">
+        ♡ Kembali ke Halaman Utama
+    </a>
+
+</section>
+
+</body>
+</html>

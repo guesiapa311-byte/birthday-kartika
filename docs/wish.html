@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff5f9">
+
+    <title>Make a Wish - Kartika</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/birthday.css">
+
+    <style>
+        .wish-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 35px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #f3dce7;
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(201, 130, 165, 0.15);
+        }
+
+        .wish-title {
+            color: #c982a5;
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .wish-description {
+            color: #8e667b;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        /* KUE ULANG TAHUN */
+
+        .cake {
+            width: 230px;
+            height: 235px;
+            margin: 25px auto;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .cake.extinguished {
+            animation: none;
+        }
+
+        /* LILIN */
+
+        .candle {
+            position: absolute;
+            width: 13px;
+            height: 52px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ffffff,
+                #ffffff 5px,
+                #e9a9c4 5px,
+                #e9a9c4 10px
+            );
+            border-radius: 4px 4px 2px 2px;
+            left: 50%;
+            top: 15px;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .flame {
+            position: absolute;
+            width: 15px;
+            height: 22px;
+            background: #ffbd59;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            left: 50%;
+            top: -25px;
+            margin-left: -7px;
+            box-shadow: 0 0 15px #ffc76b;
+            animation: flicker .6s infinite alternate;
+        }
+
+        .cake.extinguished .flame {
+            display: none;
+        }
+
+        /* BAGIAN KUE */
+
+        .cake-top {
+            position: absolute;
+            width: 150px;
+            height: 35px;
+            background: #f5bfd5;
+            border-radius: 50%;
+            left: 40px;
+            bottom: 112px;
+            z-index: 3;
+            border: 3px solid #eaa9c4;
+        }
+
+        .cake-middle {
+            position: absolute;
+            width: 150px;
+            height: 55px;
+            background: #f6c8d9;
+            left: 40px;
+            bottom: 70px;
+            border-radius: 8px 8px 12px 12px;
+            z-index: 2;
+            border-bottom: 8px solid #df9eb9;
+        }
+
+        .cake-bottom {
+            position: absolute;
+            width: 200px;
+            height: 65px;
+            background: #e9a9c4;
+            left: 15px;
+            bottom: 15px;
+            border-radius: 12px 12px 20px 20px;
+            border-bottom: 9px solid #cf87a8;
+            z-index: 1;
+        }
+
+        .cake-bottom::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #fff0f6;
+            border-radius: 50%;
+        }
+
+        .cake-decoration {
+            position: absolute;
+            bottom: 35px;
+            left: 35px;
+            width: 160px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 4;
+            font-size: 17px;
+        }
+
+        .cake-plate {
+            position: absolute;
+            width: 225px;
+            height: 13px;
+            background: #e8c6d5;
+            border-radius: 50%;
+            bottom: 7px;
+            left: 2px;
+        }
+
+        /* TOMBOL */
+
+        .wish-button {
+            display: inline-block;
+            padding: 13px 28px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 30px;
+            background: #c982a5;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .wish-button:hover {
+            background: #b56d91;
+            transform: translateY(-3px);
+        }
+
+        .wish-button:disabled {
+            opacity: .7;
+            cursor: default;
+        }
+
+        .wish-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #fff0f6;
+            border-radius: 18px;
+            color: #a45f82;
+            line-height: 1.8;
+        }
+
+        .wish-message:not(:empty) {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        .wish-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #c982a5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .wish-back:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes flicker {
+            from {
+                transform: rotate(-45deg) scale(1);
+            }
+
+            to {
+                transform: rotate(-45deg) scale(1.15);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .wish-title {
+                font-size: 28px;
+            }
+
+            .wish-container {
+                margin: 20px 12px;
+                padding: 25px 15px;
+            }
+
+            .cake {
+                transform: scale(.9);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="wish-container">
+
+        <p class="eyebrow">A SPECIAL MOMENT FOR YOU</p>
+
+        <h1 class="wish-title">
+            Make a Wish, Kartika! ♡
+        </h1>
+
+        <p class="wish-description">
+            Pejamkan matamu, buat satu harapan,
+            dan tiup lilinnya! ✨
+        </p>
+
+        <!-- KUE ULANG TAHUN -->
+
+        <div class="cake" id="candle">
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="cake-top"></div>
+
+            <div class="cake-middle"></div>
+
+            <div class="cake-bottom"></div>
+
+            <div class="cake-decoration">
+    <span>🍓</span>
+    <span>♡</span>
+    <span>🍒</span>
+</div>
+
+            <div class="cake-plate"></div>
+
+        </div>
+
+        <p style="color: #b9829d;">
+            ✨ Make your beautiful wish ✨
+        </p>
+
+        <button
+    class="wish-button"
+    id="wishButton"
+    onclick="makeWish()"
+    type="button">
+
+    🕯️ Tiup Lilin
+
+</button>
+
+        <div
+            class="wish-message"
+            id="wishResult"
+            aria-live="polite">
+        </div>
+
+        <a href="index.html" class="wish-back">
+            ♡ Kembali ke Beranda
+        </a>
+
+    </main>
+
+    <script src="js/birthday.js"></script>
+
+</body>
+</html>

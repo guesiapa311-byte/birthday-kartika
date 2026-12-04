@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff5f9">
+
+    <title>18 Ucapan untuk Kartika ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/birthday.css">
+
+    <style>
+        .wishes-page {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .wishes-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .wishes-heading h1 {
+            color: #a85f82;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 6vw, 46px);
+            margin-bottom: 12px;
+        }
+
+        .wishes-heading p {
+            color: #987b89;
+        }
+
+        .wishes-count {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 18px;
+            background: #fff0f6;
+            color: #b36e91;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .wish-card {
+            background: white;
+            border: 1px solid #f5dce8;
+            border-radius: 18px;
+            padding: 23px;
+            cursor: pointer;
+            transition: .3s ease;
+            box-shadow: 0 5px 18px rgba(180, 110, 145, .07);
+        }
+
+        .wish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(180, 110, 145, .14);
+        }
+
+        .wish-card:focus-visible {
+            outline: 3px solid #c982a5;
+            outline-offset: 4px;
+        }
+
+        .wish-number {
+            color: #d59ab5;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .wish-category {
+            display: inline-block;
+            background: #fff0f6;
+            color: #b36e91;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 13px;
+        }
+
+        .wish-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: #a85f82;
+            margin-bottom: 10px;
+        }
+
+        .wish-card .hint {
+            font-size: 12px;
+            color: #b99ba9;
+        }
+
+        .wish-message {
+            display: none;
+            margin-top: 16px;
+            padding-top: 15px;
+            border-top: 1px solid #f5dce8;
+            color: #806475;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .wish-card.active .wish-message {
+            display: block;
+            animation: appear .3s ease;
+        }
+
+        .wish-card.active {
+            background: #fffafd;
+            border-color: #dca6bf;
+        }
+
+        .wishes-back {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 10px;
+            padding: 13px 28px;
+            background: #c982a5;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .wishes-back:hover {
+            background: #ad6689;
+            transform: translateY(-2px);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wishes-page {
+                padding: 15px;
+            }
+
+            .wish-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            ♡ For Kartika
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="wishes.html">Ucapan</a>
+            <a href="memories.html">Kenangan</a>
+            <a href="letter.html">Surat</a>
+            <a href="surprise.html">Hadiah</a>
+            <a href="wish.html">Make a Wish</a>
+        </nav>
+
+    </header>
+
+    <main class="wishes-page">
+
+        <section class="wishes-heading">
+
+            <p class="eyebrow">18 WORDS FROM THE HEART</p>
+
+            <h1>Untuk Kamu, Kartika ♡</h1>
+
+            <p>
+                Ada 18 pesan kecil yang dibuat khusus
+                untuk menemani hari spesialmu.
+            </p>
+
+            <span class="wishes-count">
+                18 Ucapan Spesial ♡
+            </span>
+
+        </section>
+
+        <div class="wish-grid" id="wishGrid"></div>
+
+        <a href="index.html" class="wishes-back">
+            ♡ Kembali ke Halaman Utama
+        </a>
+
+    </main>
+
+    <footer>
+        Made with love for Kartika ♡
+    </footer>
+
+    <script>
+
+        const wishes = [
+
+            {
+                title: 'Happy Birthday!',
+                category: 'Ucapan',
+                message: 'Selamat ulang tahun, Kartika! Semoga hari spesial ini penuh kebahagiaan.'
+            },
+
+            {
+                title: 'Panjang Umur',
+                category: 'Doa',
+                message: 'Semoga selalu diberikan umur panjang dan kesehatan.'
+            },
+
+            {
+                title: 'Semua Impian Tercapai',
+                category: 'Harapan',
+                message: 'Semoga semua impian dan cita-citamu bisa tercapai.'
+            },
+
+            {
+                title: 'Bahagia Selalu',
+                category: 'Doa',
+                message: 'Semoga kebahagiaan selalu menyertai setiap langkahmu.'
+            },
+
+            {
+                title: 'Terima Kasih',
+                category: 'Ucapan',
+                message: 'Terima kasih sudah menjadi pribadi yang menyenangkan.'
+            },
+
+            {
+                title: 'Tetap Semangat',
+                category: 'Motivasi',
+                message: 'Jangan mudah menyerah dalam mengejar apa yang kamu inginkan.'
+            },
+
+            {
+                title: 'Masa Depan Cerah',
+                category: 'Harapan',
+                message: 'Semoga masa depanmu dipenuhi kesempatan baik.'
+            },
+
+            {
+                title: 'Tetap Jadi Diri Sendiri',
+                category: 'Motivasi',
+                message: 'Jadilah dirimu sendiri dan terus berkembang menjadi lebih baik.'
+            },
+
+            {
+                title: 'Sehat Selalu',
+                category: 'Doa',
+                message: 'Semoga selalu sehat dan diberikan kekuatan menjalani hari.'
+            },
+
+            {
+                title: 'Banyak Rezeki',
+                category: 'Doa',
+                message: 'Semoga segala urusan dan rezekimu dilancarkan.'
+            },
+
+            {
+                title: 'Jangan Lupakan Senyum',
+                category: 'Harapan',
+                message: 'Semoga selalu ada alasan untuk tersenyum setiap hari.'
+            },
+
+            {
+                title: 'Pengalaman Baru',
+                category: 'Harapan',
+                message: 'Semoga tahun ini membawa banyak pengalaman berharga.'
+            },
+
+            {
+                title: 'Orang-Orang Baik',
+                category: 'Doa',
+                message: 'Semoga selalu dikelilingi orang-orang yang tulus dan baik.'
+            },
+
+            {
+                title: 'Jangan Menyerah',
+                category: 'Motivasi',
+                message: 'Teruslah melangkah meskipun perjalanan tidak selalu mudah.'
+            },
+
+            {
+                title: '18 Tahun yang Indah',
+                category: 'Spesial',
+                message: 'Selamat memasuki usia 18 tahun. Semoga menjadi awal yang indah.'
+            },
+
+            {
+                title: 'Untuk Kartika',
+                category: 'Spesial',
+                message: 'Semoga hari ini menjadi salah satu kenangan terbaikmu.'
+            },
+
+            {
+                title: 'Doa Terbaik',
+                category: 'Doa',
+                message: 'Semua doa baik untukmu, hari ini dan seterusnya.'
+            },
+
+            {
+                title: 'Dari Kakek',
+                category: 'Spesial',
+                message: 'Selamat ulang tahun, Kartika. Tetap bahagia dan semangat selalu!'
+            }
+
+        ];
+
+        const grid = document.getElementById('wishGrid');
+
+        wishes.forEach((wish, index) => {
+
+            const card = document.createElement('div');
+
+            card.className = 'wish-card';
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-expanded', 'false');
+
+            const number = String(index + 1).padStart(2, '0');
+
+            card.innerHTML = `
+                <div class="wish-number">
+                    MESSAGE ${number}
+                </div>
+
+                <span class="wish-category">
+                    ${wish.category}
+                </span>
+
+                <h3></h3>
+
+                <p class="hint">
+                    ♡ Klik untuk membaca
+                </p>
+
+                <div class="wish-message"></div>
+            `;
+
+            card.querySelector('h3').textContent = wish.title;
+
+            card.querySelector('.wish-message').textContent =
+                wish.message;
+
+            function toggleCard() {
+
+                card.classList.toggle('active');
+
+                const active = card.classList.contains('active');
+
+                card.setAttribute('aria-expanded', active);
+
+                card.querySelector('.hint').textContent =
+                    active
+                    ? '♡ Klik untuk menutup'
+                    : '♡ Klik untuk membaca';
+
+            }
+
+            card.addEventListener('click', toggleCard);
+
+            card.addEventListener('keydown', event => {
+
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    toggleCard();
+                }
+
+            });
+
+            grid.appendChild(card);
+
+        });
+
+    </script>
+
+</body>
+</html>

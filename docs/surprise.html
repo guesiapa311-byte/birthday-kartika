@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff5f9">
+
+    <title>Kejutan untuk Kartika</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/birthday.css">
+
+    <style>
+        /* HALAMAN HADIAH */
+
+        .gift-page {
+            min-height: 100vh;
+            padding: 35px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gift-heading {
+            text-align: center;
+            margin-bottom: 35px;
+            width: 100%;
+        }
+
+        .gift-heading h1 {
+            color: #b56d91;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 5vw, 44px);
+            margin: 12px 0;
+        }
+
+        .gift-heading p:last-child {
+            color: #98758a;
+            line-height: 1.8;
+        }
+
+        /* KOTAK HADIAH */
+
+        .gift-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 35px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, .85);
+            border: 1px solid #f3dce7;
+            border-radius: 28px;
+            box-shadow: 0 15px 40px rgba(201, 130, 165, .13);
+        }
+
+        .gift-button {
+            width: 180px;
+            height: 180px;
+            border: none;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #ffe1ed, #f5b8d1);
+            box-shadow: 0 12px 25px rgba(201, 130, 165, .2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: .35s ease;
+            color: #a45f82;
+        }
+
+        .gift-button span {
+            font-size: 75px;
+            line-height: 1;
+            animation: giftFloat 2s ease-in-out infinite;
+        }
+
+        .gift-button small {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .gift-button:hover:not(:disabled) {
+            transform: translateY(-8px) scale(1.04);
+            box-shadow: 0 18px 35px rgba(201, 130, 165, .3);
+        }
+
+        .gift-button:disabled {
+            cursor: default;
+            opacity: .85;
+        }
+
+        @keyframes giftFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(3deg);
+            }
+        }
+
+        /* PESAN HADIAH */
+
+        .gift-message {
+            display: none;
+            margin-top: 30px;
+            padding: 30px 22px;
+            background: linear-gradient(145deg, #fff1f7, #fff8fb);
+            border: 1px solid #f4d8e5;
+            border-radius: 22px;
+            color: #91627b;
+            line-height: 1.9;
+            animation: giftReveal .8s ease;
+        }
+
+        .gift-message.show {
+            display: block;
+        }
+
+        .gift-heart {
+            font-size: 65px;
+            margin-bottom: 12px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        .gift-message h2 {
+            font-family: 'Playfair Display', serif;
+            color: #bd7799;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .gift-message p {
+            margin-bottom: 20px;
+        }
+
+        .gift-message h3 {
+            color: #c982a5;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes giftReveal {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* TOMBOL KEMBALI */
+
+        .back-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin: 30px auto 0;
+            text-align: center;
+        }
+
+        .back-link a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: #fff;
+            border: 1px solid #eccbdc;
+            color: #b56d91;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(201, 130, 165, .1);
+            transition: .3s ease;
+        }
+
+        .back-link a:hover {
+            background: #fff0f6;
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            .gift-page {
+                padding: 30px 15px 45px;
+            }
+
+            .gift-container {
+                padding: 28px 18px;
+            }
+
+            .gift-button {
+                width: 155px;
+                height: 155px;
+            }
+
+            .gift-button span {
+                font-size: 65px;
+            }
+
+            .gift-message {
+                padding: 25px 17px;
+            }
+
+            .gift-message h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="gift-page">
+
+        <!-- JUDUL -->
+        <section class="gift-heading">
+
+            <p class="eyebrow">
+                A SPECIAL GIFT FOR YOU
+            </p>
+
+            <h1>
+                Kotak Kejutan 🎁
+            </h1>
+
+            <p>
+                Ada hadiah kecil yang menunggumu.
+                Coba buka hadiah spesial ini! ❤️
+            </p>
+
+        </section>
+
+        <!-- KOTAK HADIAH -->
+        <section class="gift-container">
+
+            <button
+                class="gift-button"
+                id="giftButton"
+                onclick="openGift()"
+                type="button"
+                aria-label="Buka hadiah ulang tahun">
+
+                <span>🎁</span>
+
+                <small>KLIK UNTUK MEMBUKA</small>
+
+            </button>
+
+            <!-- PESAN HADIAH -->
+            <div
+                id="giftMessage"
+                class="gift-message"
+                aria-live="polite">
+
+                <div class="gift-heart">
+                    💝
+                </div>
+
+                <h2>
+                    Surprise, Kartika!
+                </h2>
+
+                <p>
+                    Selamat ulang tahun ke-18!
+
+                    Hadiah terbaik bukan selalu sesuatu
+                    yang bisa dibungkus.
+
+                    Semoga hidupmu selalu dipenuhi kebahagiaan,
+                    kasih sayang, kesempatan baik,
+                    dan orang-orang yang tulus menyayangimu.
+
+                    Jangan pernah berhenti tersenyum
+                    dan mengejar semua impianmu.
+                </p>
+
+                <h3>
+                    YOU DESERVE ALL THE GOOD THINGS ♡
+                </h3>
+
+            </div>
+
+        </section>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="back-link">
+
+            <a href="index.html">
+                ♡ Kembali ke Halaman Utama
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/birthday.js"></script>
+
+</body>
+</html>

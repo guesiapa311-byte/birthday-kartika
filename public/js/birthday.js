@@ -6,13 +6,18 @@
 function openWish(button) {
     const modal = document.getElementById('wishModal');
 
-    if (!modal) return;
+    if (!modal || !button) return;
 
-    document.getElementById('modalTitle').textContent =
-        button.dataset.title;
+    const title = document.getElementById('modalTitle');
+    const message = document.getElementById('modalMessage');
 
-    document.getElementById('modalMessage').textContent =
-        button.dataset.message;
+    if (title) {
+        title.textContent = button.dataset.title || 'Ucapan Spesial';
+    }
+
+    if (message) {
+        message.textContent = button.dataset.message || '';
+    }
 
     modal.classList.add('show');
 }
@@ -39,7 +44,9 @@ function openGift() {
     message.classList.add('show');
 
     button.innerHTML =
-        '<span>💝</span><small>HADIAH TERBUKA</small>';
+        '<span>🎁</span><small>HADIAH TERBUKA</small>';
+
+    button.disabled = true;
 
     launchConfetti();
 }
@@ -54,13 +61,13 @@ function makeWish() {
     const candle = document.getElementById('candle');
     const button = document.getElementById('wishButton');
 
-    if (!result) return;
-
-    result.textContent =
-        '✨ Harapanmu sudah dikirim. Semoga satu per satu menjadi kenyataan!';
-
     if (candle) {
-        candle.textContent = '💨';
+        candle.classList.add('extinguished');
+    }
+
+    if (result) {
+        result.textContent =
+            '✨ Harapanmu sudah dikirim. Semoga satu per satu menjadi kenyataan!';
     }
 
     if (button) {
@@ -69,6 +76,42 @@ function makeWish() {
     }
 
     launchConfetti();
+}
+
+
+// =================================
+// TIUP LILIN - HALAMAN WISH
+// =================================
+
+function blowCandle() {
+    const candle = document.getElementById('candle');
+    const button = document.getElementById('blowButton');
+
+    if (!candle || !button || button.disabled) return;
+
+    candle.classList.add('extinguished');
+
+    button.textContent = '💗 Lilin Sudah Ditiup!';
+    button.disabled = true;
+
+    if (typeof showWish === 'function') {
+        showWish();
+    }
+
+    launchConfetti();
+}
+
+
+// =================================
+// TAMPILKAN HARAPAN
+// =================================
+
+function showWish() {
+    const message = document.getElementById('wishMessage');
+
+    if (message) {
+        message.classList.add('show');
+    }
 }
 
 
